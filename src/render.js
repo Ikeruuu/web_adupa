@@ -162,6 +162,17 @@ export function renderGallery() {
   const end = `<div class="shot shot--end"><h3>${t('gal.end.t')}</h3><p>${esc(t('gal.end.d'))}</p></div>`;
   $('#gallery-track').innerHTML = items + end;
   $('#gallery-count').textContent = `01 / ${pad(total)}`;
+  // la galería se desplaza de lado: el navegador no ve venir las fotos y las pediría tarde.
+  // Se piden todas cuando la sección está a menos de dos pantallas.
+  const imgs = [...document.querySelectorAll('#gallery-track img[loading="lazy"]')];
+  if (imgs.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      imgs.forEach((im) => { im.loading = 'eager'; });
+      io.disconnect();
+    }, { rootMargin: '200% 0px' });
+    io.observe($('#galeria'));
+  }
 }
 
 export function bindGallery() {

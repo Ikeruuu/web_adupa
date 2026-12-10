@@ -53,13 +53,11 @@ export const events = [
    (p. ej. 'galeria/torneo-01.jpg'). Sin `src` se pinta un marco provisional.
    ratio: 'v' vertical 3:4 · 'h' horizontal 4:3 · 'q' cuadrada           */
 export const gallery = [
-  { src: '', ratio: 'v', caption: { es: 'Ronda final', en: 'Final round' }, meta: { es: 'Torneo interno', en: 'Internal tournament' } },
-  { src: '', ratio: 'h', caption: { es: 'Preparando la moción', en: 'Prepping the motion' }, meta: { es: 'Entrenamiento', en: 'Training' } },
-  { src: '', ratio: 'q', caption: { es: 'Debatiendo', en: 'Debating' }, meta: { es: 'Competición', en: 'Competition' } },
-  { src: '', ratio: 'v', caption: { es: 'Primer discurso', en: 'First speech' }, meta: { es: 'Taller de iniciación', en: 'Intro workshop' } },
-  { src: '', ratio: 'h', caption: { es: 'Debate abierto', en: 'Open debate' }, meta: { es: 'Comunidad', en: 'Community' } },
-  { src: '', ratio: 'q', caption: { es: 'Foto de familia', en: 'Family photo' }, meta: { es: 'Asamblea', en: 'Assembly' } },
-  { src: '', ratio: 'h', caption: { es: 'Viaje a torneo', en: 'Tournament trip' }, meta: { es: 'Competición', en: 'Competition' } },
+  { src: 'galeria/debatiendo-g9.jpg', ratio: 'v', caption: { es: 'Discurso', en: 'Speech' }, meta: { es: 'XVI Liga de Debate G-9 · Zaragoza', en: '16th G-9 Debate League · Zaragoza' } },
+  { src: 'galeria/debatiendo-oviedo.jpg', ratio: 'h', caption: { es: 'Debatiendo', en: 'Debating' }, meta: { es: 'Universidad de Oviedo', en: 'University of Oviedo' } },
+  { src: 'galeria/junta-paraninfo.jpg', ratio: 'v', caption: { es: 'La junta', en: 'The board' }, meta: { es: 'Paraninfo · Universidad de Zaragoza', en: 'Paraninfo · University of Zaragoza' } },
+  { src: 'galeria/viaje-torneo.jpg', ratio: 'h', caption: { es: 'Viaje a torneo', en: 'Off to a tournament' }, meta: { es: 'Rumbo a Zaragoza', en: 'On the way to Zaragoza' } },
+  { src: 'galeria/llegada-zaragoza.jpg', ratio: 'v', caption: { es: 'Llegada al torneo', en: 'Arriving at the tournament' }, meta: { es: 'Liga G-9 · Zaragoza', en: 'G-9 League · Zaragoza' } },
 ];
 
 /* ---------- Publicaciones (EJEMPLO) ----------
