@@ -6,7 +6,7 @@ export const dict = {
     'meta.title': 'ADUPA — Asociación de Debate Universitario del Principado de Asturias',
     'meta.desc': 'ADUPA es la asociación de debate universitario de Asturias. Talleres, entrenamientos y torneos para aprender a argumentar, escuchar y hablar en público.',
 
-    'intro.line': 'Debatiendo se enriquece el espíritu',
+    'intro.line': 'Tiene la palabra',
 
     'nav.about': 'Quiénes somos',
     'nav.calendar': 'Calendario',
@@ -28,7 +28,7 @@ export const dict = {
     'hud.label': 'Turno',
 
     'hero.kicker': 'Asociación de Debate Universitario<br>del Principado de Asturias',
-    'hero.title': '<span class="line">Pedimos</span><span class="line"><em>la palabra.</em></span>',
+    'hero.title': '<span class="line">Debatiendo</span><span class="line"><em>se enriquece</em></span><span class="line">el espíritu.</span>',
     'hero.lead': 'Entrenamos lo que no viene en ningún temario: pensar rápido, hablar claro y escuchar a quien opina justo lo contrario.',
     'hero.cta1': 'Únete al grupo',
     'hero.cta2': 'Ver calendario',
@@ -55,8 +55,8 @@ export const dict = {
     'act1.title': 'Dos posturas, <em>una pregunta.</em>',
     'act1.text': 'A veces te tocará defender justo lo que no piensas. Ahí es donde se aprende.',
     'act2.kicker': 'El cronómetro',
-    'act2.title': 'Diecisiete <em>minutos.</em>',
-    'act2.text': 'Cuatro turnos por equipo —introducción, dos refutaciones y conclusión—, un reloj delante y la sala entera escuchando.',
+    'act2.title': '17 <em>minutos.</em>',
+    'act2.text': 'Cuatro turnos por equipo —introducción, dos refutaciones y conclusión— y la sala entera escuchando.',
     'act3.kicker': 'La sala',
     'act3.title': 'Y una sala que <em>escucha.</em>',
     'act3.text': 'Rivales que te obligan a pensar mejor y un público que no se pierde ni una palabra.',
@@ -132,7 +132,7 @@ export const dict = {
     'meta.title': 'ADUPA — University Debating Association of the Principality of Asturias',
     'meta.desc': 'ADUPA is the university debating association of Asturias, Spain. Workshops, training sessions and tournaments to learn how to argue, listen and speak in public.',
 
-    'intro.line': 'Through debate the spirit grows richer',
+    'intro.line': 'You have the floor',
 
     'nav.about': 'About',
     'nav.calendar': 'Calendar',
@@ -154,7 +154,7 @@ export const dict = {
     'hud.label': 'Speech',
 
     'hero.kicker': 'University Debating Association<br>of the Principality of Asturias',
-    'hero.title': '<span class="line">We take</span><span class="line"><em>the floor<span class="dot">.</span></em></span>',
+    'hero.title': '<span class="line">Debating</span><span class="line"><em>enriches</em></span><span class="line">the spirit.</span>',
     'hero.lead': 'We train what no syllabus covers: thinking fast, speaking clearly and listening to whoever thinks the exact opposite.',
     'hero.cta1': 'Join the group',
     'hero.cta2': 'See the calendar',
@@ -181,8 +181,8 @@ export const dict = {
     'act1.title': 'Two sides, <em>one question.</em>',
     'act1.text': 'Sometimes you will have to defend exactly what you don’t believe. That is where you learn.',
     'act2.kicker': 'The stopwatch',
-    'act2.title': 'Seventeen <em>minutes.</em>',
-    'act2.text': 'Four speeches per team — introduction, two rebuttals and conclusion — a clock in front of you and the whole room listening.',
+    'act2.title': '17 <em>minutes.</em>',
+    'act2.text': 'Four speeches per team — introduction, two rebuttals and conclusion — and the whole room listening.',
     'act3.kicker': 'The room',
     'act3.title': 'And a room that <em>listens.</em>',
     'act3.text': 'Opponents who make you think harder and an audience that hangs on every word.',
@@ -251,7 +251,7 @@ export const dict = {
     'foot.privacy': 'Privacy',
     'foot.top': 'Back to top',
     'foot.made': 'Made in Asturias',
-    'foot.motto': 'Through debate the spirit grows richer',
+    'foot.motto': 'Debating enriches the spirit',
   },
 };
 

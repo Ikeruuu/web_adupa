@@ -1,6 +1,7 @@
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
 import './styles.css';
 
 import { applyLang, detectLang, lang } from './i18n.js';

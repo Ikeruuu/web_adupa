@@ -10,23 +10,15 @@
 ------------------------------------------------------------------- */
 
 export const links = {
-  // EJEMPLO — pega aquí los enlaces reales
-  whatsapp: 'https://chat.whatsapp.com/XXXXXXXXXXXXXXX',
-  form: 'https://forms.gle/XXXXXXXXXXXX',
+  whatsapp: 'https://chat.whatsapp.com/JwC78DNUXX8JO32sBxH4An',
+  form: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=o3TqBcWSMUyXipJcPHmc0DEW5Lmqaz5NvF0-iJqqSvRURVc0WTJPQ1FXTjIyS1ZROFZaVFVXWUE4VS4u',
   email: 'info@adupa.es',
-  instagram: 'https://www.instagram.com/',
-  linkedin: 'https://www.linkedin.com/',
-  tiktok: 'https://www.tiktok.com/',
-  x: 'https://x.com/',
-  youtube: 'https://www.youtube.com/',
+  instagram: 'https://www.instagram.com/adupa_debate/',
 };
 
+// Redes que aparecen en el pie. Para añadir otra: { id, label, handle, url } (id = icono #i-… de index.html)
 export const socials = [
-  { id: 'instagram', label: 'Instagram', handle: '@adupa', url: links.instagram },
-  { id: 'linkedin', label: 'LinkedIn', handle: 'ADUPA', url: links.linkedin },
-  { id: 'tiktok', label: 'TikTok', handle: '@adupa', url: links.tiktok },
-  { id: 'x', label: 'X', handle: '@adupa', url: links.x },
-  { id: 'youtube', label: 'YouTube', handle: 'ADUPA', url: links.youtube },
+  { id: 'instagram', label: 'Instagram', handle: '@adupa_debate', url: links.instagram },
 ];
 
 /* ---------- Calendario ----------
@@ -113,7 +105,7 @@ export const documents = [
       es: 'La norma fundamental de la asociación: fines, órganos de gobierno, derechos y deberes de las personas socias.',
       en: 'The association’s founding rules: aims, governing bodies, and members’ rights and duties.',
     },
-    meta: { es: 'PDF · versión provisional', en: 'PDF · draft version' },
+    meta: { es: 'PDF · versión 1', en: 'PDF · version 1 (Spanish)' },
   },
   {
     file: 'docs/reglamento-adupa.pdf',

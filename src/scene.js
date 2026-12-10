@@ -425,7 +425,7 @@ const SHOTS = [
     el: '#documentos', from: 1, to: 0,
     l: { cam: [3.4, 7.2, -5.6], tgt: [0.9, 1.0, 0.1], ox: 0.27, oy: 0.14 },
     p: { cam: [5.2, 10.5, -8.6], tgt: [0.9, 1.0, 0.1], ox: 0, oy: 0.26 },
-    s: { b: 0, lb: 1, room: 0, time: 1, dim: 0.32 }, pdim: 0.22,
+    s: { b: 0, lb: 1, room: 0, time: 1, dim: 0.32 }, pdim: 0.12,
   },
   {
     el: '#docs-grid', from: 1, to: 0.3,
