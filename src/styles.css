@@ -27,7 +27,8 @@
   --on-ink: var(--g-900);  /* texto sobre superficies claras */
 
   --f-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
-  --f-sans: 'Bricolage Grotesque Variable', 'Archivo Variable', system-ui, sans-serif;
+  /* texto corrido: Fraunces, serif cálida con trazos «blandos» y algo torcidos (ejes SOFT y WONK) */
+  --f-sans: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
   /* etiquetas y textos sueltos: la misma Archivo, ancha y espaciada (antes, una monoespaciada) */
   --f-mono: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
 
@@ -58,7 +59,8 @@ body {
   font-size: clamp(1rem, .94rem + .22vw, 1.14rem);
   line-height: 1.5;
   /* Bodoni en su corte «de texto»: mismas formas, pero con los trazos finos más gruesos y legibles */
-  font-variation-settings: 'opsz' var(--opsz);
+  font-weight: 350;
+  font-variation-settings: 'opsz' var(--opsz), 'SOFT' 50, 'WONK' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -126,7 +128,7 @@ main { position: relative; }
   font-size: clamp(3.1rem, 9.4vw, 10rem); line-height: .88; letter-spacing: -.035em;
   margin-top: clamp(1.2rem, 2.4vw, 2.2rem);
 }
-[data-reveal="chars"] > div { padding-block: .12em .22em; margin-block: -.12em -.22em; }
+[data-reveal="chars"] > div, [data-reveal="lines"] > div { padding: .14em .16em .32em; margin: -.14em -.16em -.32em; }
 .sec-title em, .act__title em, .join__title em, .hero__title em { font-weight: 400; letter-spacing: -.045em; }
 .sec-sub { font-size: 1.08em; line-height: 1.45; max-width: 24rem; padding-bottom: .7em; }
 
@@ -299,8 +301,8 @@ html:not(.js) .intro { display: none; }
   font-size: clamp(3.4rem, 9.4vw, 11.5rem); line-height: .86; letter-spacing: -.04em;
   margin-left: -.04em; padding-bottom: .06em;
 }
-.hero__title .line { display: block; overflow: hidden; padding-block: .06em .12em; margin-block: -.06em -.12em; }
-.hero__title .line:nth-child(2) { padding-left: .62em; }
+.hero__title .line { display: block; overflow: hidden; padding: .1em .12em .3em; margin: -.1em -.12em -.3em; }
+.hero__title .line:nth-child(2) { padding-left: .74em; }
 .hero__title .line__in { display: block; will-change: transform; }
 .hero__title .dot { margin-left: .09em; }
 .hero__scroll {
@@ -362,6 +364,10 @@ html:not(.js) .intro { display: none; }
 .act__box::before, .join::before {
   content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--pad) * -1); width: 66vw; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, color-mix(in srgb, var(--stage) 94%, transparent) 0%, color-mix(in srgb, var(--stage) 78%, transparent) 42%, transparent 100%);
+}
+.act__box::before {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
 }
 .join::before {
   inset: 0; width: auto;
@@ -673,7 +679,7 @@ a.partner:hover img { filter: none; opacity: 1; }
   .hero__body { gap: 1.4rem; }
   .hero__side { order: 0; max-width: 24rem; }
   .hero__title { font-size: clamp(3rem, 16vw, 6.6rem); }
-  .hero__title .line:nth-child(2) { padding-left: .14em; }
+  .hero__title .line:nth-child(2) { padding-left: .26em; }
   .hero__body { align-self: start; margin-top: 1.6rem; }
   .hero__scroll { left: var(--pad); right: auto; }
 
@@ -694,6 +700,10 @@ a.partner:hover img { filter: none; opacity: 1; }
   .act__box::before, .join::before {
     left: calc(var(--pad) * -1); right: calc(var(--pad) * -1); width: auto; bottom: auto; height: 62vh;
     background: linear-gradient(180deg, color-mix(in srgb, var(--stage) 94%, transparent) 0%, color-mix(in srgb, var(--stage) 78%, transparent) 55%, transparent 100%);
+  }
+  .act__box::before {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12vh, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 12vh, #000 100%);
   }
   .join::before { inset: 0; height: auto; background: radial-gradient(ellipse 125vw 62vh at 30% 48vh, color-mix(in srgb, var(--stage) 92%, transparent) 0%, color-mix(in srgb, var(--stage) 66%, transparent) 55%, transparent 100%); }
   .act__text { font-size: 1.02em; max-width: 21rem; }
