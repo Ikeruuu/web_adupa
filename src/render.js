@@ -32,13 +32,17 @@ function initCalState() {
   cal.view = new Date(ref.getFullYear(), ref.getMonth(), 1);
 }
 
+// día siguiente en formato AAAAMMDD (fin exclusivo de un evento de día completo)
+const nextDay = (iso) => { const d = parseDate(iso); d.setDate(d.getDate() + 1); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`; };
+
 function icsHref(ev) {
   const stamp = (iso, time) => `${iso.replaceAll('-', '')}T${(time || '00:00').replace(':', '')}00`;
   const body = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ADUPA//adupa.es//ES', 'BEGIN:VEVENT',
-    `UID:${ev.date}-${ev.time}@adupa.es`,
-    `DTSTART;TZID=Europe/Madrid:${stamp(ev.date, ev.time)}`,
-    `DTEND;TZID=Europe/Madrid:${stamp(ev.dateEnd || ev.date, ev.end || ev.time)}`,
+    `UID:${ev.date}-${ev.time || 'dia'}@adupa.es`,
+    ...(ev.time
+      ? [`DTSTART;TZID=Europe/Madrid:${stamp(ev.date, ev.time)}`, `DTEND;TZID=Europe/Madrid:${stamp(ev.dateEnd || ev.date, ev.end || ev.time)}`]
+      : [`DTSTART;VALUE=DATE:${ev.date.replaceAll('-', '')}`, `DTEND;VALUE=DATE:${nextDay(ev.dateEnd || ev.date)}`]),
     `SUMMARY:ADUPA · ${pick(ev.title)}`,
     `LOCATION:${pick(ev.place)}`,
     `DESCRIPTION:${pick(ev.note)}`,
@@ -58,13 +62,14 @@ export function renderCalendar() {
   $('#cal-label').innerHTML = `<em>${esc(label)}</em> <span>${y}</span>`;
 
   // filtros
-  const filters = [['all', t('cal.all')], ...Object.entries(eventTypes).map(([k, v]) => [k, pick(v)])];
+  // solo los tipos que tienen alguna actividad
+  const filters = [['all', t('cal.all')], ...Object.entries(eventTypes).filter(([k]) => events.some((e) => e.type === k)).map(([k, v]) => [k, pick(v)])];
   $('#cal-filters').innerHTML = filters.map(([k, name]) =>
     `<button type="button" class="chip${cal.filter === k ? ' is-on' : ''}" data-filter="${k}"><i class="dot dot--${k}"></i>${esc(name)}</button>`).join('');
 
   const inMonth = events
     .filter((e) => { const d = parseDate(e.date); return d.getFullYear() === y && d.getMonth() === m; })
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
   const shown = inMonth.filter((e) => cal.filter === 'all' || e.type === cal.filter);
 
   // rejilla del mes (lunes primero)
@@ -96,7 +101,7 @@ export function renderCalendar() {
       return `<li class="ev${past ? ' is-past' : ''}${isNext ? ' is-next' : ''}" data-date="${e.date}">
         <div class="ev__date"><b>${dayNum}</b><span>${esc(fmtWd.format(d).replace('.', ''))} · ${esc(fmtMo.format(d).replace('.', ''))}</span></div>
         <div class="ev__main">
-          <p class="ev__meta mono"><i class="dot dot--${e.type}"></i>${esc(pick(eventTypes[e.type]))}<span>${e.time}${e.end ? '–' + e.end : ''}</span>${isNext ? `<em>${esc(t('cal.next'))}</em>` : ''}</p>
+          <p class="ev__meta mono"><i class="dot dot--${e.type}"></i>${esc(pick(eventTypes[e.type]))}<span>${e.time ? e.time + (e.end ? '–' + e.end : '') : esc(t('cal.tbc'))}</span>${isNext ? `<em>${esc(t('cal.next'))}</em>` : ''}</p>
           <h3>${esc(pick(e.title))}</h3>
           <p class="ev__place">${esc(pick(e.place))}${note ? ` <span>— ${esc(note)}</span>` : ''}</p>
         </div>
@@ -177,7 +182,9 @@ export function bindGallery() {
 /* ---------------- Publicaciones y redes ---------------- */
 export function renderPosts() {
   const fmt = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
-  $('#posts-board').innerHTML = posts.map((p, i) => {
+  const board = $('#posts-board'); const list = $('#socials-list');
+  // la sección de publicaciones puede estar desactivada: el pie sigue mostrando las redes
+  if (board) board.innerHTML = posts.map((p, i) => {
     const s = socials.find((x) => x.id === p.network);
     return `<a class="post post--${i % 4}" href="${esc(p.url || '#')}" target="_blank" rel="noopener" data-reveal="up">
       <span class="post__pin"></span>
@@ -188,7 +195,7 @@ export function renderPosts() {
   }).join('');
 
   const li = (s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${icon(s.id)}<span>${esc(s.label)}</span><em class="mono">${esc(s.handle)}</em></a></li>`;
-  $('#socials-list').innerHTML = socials.map(li).join('');
+  if (list) list.innerHTML = socials.map(li).join('');
   $('#foot-socials').innerHTML = socials.slice(0, 4).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('');
 }
 
@@ -229,6 +236,10 @@ export function bindDocs() {
 
 /* ---------------- Colaboradores y logos ---------------- */
 export function renderCollab() {
+  if (!collaborators.length) {
+    $('#collab-grid').innerHTML = `<li class="collab__soon" data-reveal="up"><p>${t('collab.soon.t')}</p><span>${esc(t('collab.soon.d'))}</span></li>`;
+    return;
+  }
   $('#collab-grid').innerHTML = collaborators.map((c, i) => {
     const inner = c.logo
       ? `<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy">`

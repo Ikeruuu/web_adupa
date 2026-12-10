@@ -13,7 +13,7 @@ export const links = {
   // EJEMPLO — pega aquí los enlaces reales
   whatsapp: 'https://chat.whatsapp.com/XXXXXXXXXXXXXXX',
   form: 'https://forms.gle/XXXXXXXXXXXX',
-  email: 'hola@adupa.es',
+  email: 'info@adupa.es',
   instagram: 'https://www.instagram.com/',
   linkedin: 'https://www.linkedin.com/',
   tiktok: 'https://www.tiktok.com/',
@@ -29,9 +29,10 @@ export const socials = [
   { id: 'youtube', label: 'YouTube', handle: 'ADUPA', url: links.youtube },
 ];
 
-/* ---------- Calendario (EJEMPLO) ----------
+/* ---------- Calendario ----------
    type: 'formacion' | 'competicion' | 'social' | 'institucional'
-   date: 'AAAA-MM-DD' · time: 'HH:MM' · end (opcional): 'HH:MM'
+   date: 'AAAA-MM-DD' · time (opcional): 'HH:MM' · end (opcional): 'HH:MM'
+   Sin time se muestra «Hora por confirmar» y se exporta como evento de día completo.
    dateEnd (opcional) para actividades de varios días               */
 export const eventTypes = {
   formacion: { es: 'Formación', en: 'Training' },
@@ -42,58 +43,16 @@ export const eventTypes = {
 
 export const events = [
   {
-    date: '2026-12-01', time: '18:30', end: '20:00', type: 'formacion',
-    title: { es: 'Taller de iniciación al debate', en: 'Intro to debating workshop' },
-    place: { es: 'Aula por confirmar · Campus de El Cristo', en: 'Room TBC · El Cristo Campus' },
-    note: { es: 'Sin experiencia previa. Trae solo ganas de discutir.', en: 'No experience needed. Just bring an opinion.' },
-  },
-  {
-    date: '2026-12-03', time: '18:30', end: '20:30', type: 'formacion',
-    title: { es: 'Entrenamiento semanal · formato BP', en: 'Weekly training · BP format' },
-    place: { es: 'Aula por confirmar', en: 'Room TBC' },
-    note: { es: 'Moción sorpresa, 15 minutos de preparación.', en: 'Surprise motion, 15 minutes of prep.' },
-  },
-  {
-    date: '2026-12-10', time: '19:00', end: '21:00', type: 'social',
-    title: { es: 'Debate abierto: el público decide', en: 'Open debate: the audience decides' },
-    place: { es: 'Lugar por confirmar · Oviedo', en: 'Venue TBC · Oviedo' },
-    note: { es: 'Abierto a toda la comunidad universitaria.', en: 'Open to the whole university community.' },
-  },
-  {
-    date: '2026-12-17', time: '18:00', end: '19:30', type: 'institucional',
-    title: { es: 'Asamblea general ordinaria', en: 'Annual general assembly' },
-    place: { es: 'Aula por confirmar', en: 'Room TBC' },
-    note: { es: 'Después, cena de Navidad de la asociación.', en: 'Followed by the association’s Christmas dinner.' },
-  },
-  {
-    date: '2027-01-14', time: '18:30', end: '20:00', type: 'formacion',
-    title: { es: 'Taller de refutación', en: 'Rebuttal workshop' },
-    place: { es: 'Aula por confirmar', en: 'Room TBC' },
-    note: { es: 'Cómo desmontar un argumento sin perder las formas.', en: 'How to take an argument apart — politely.' },
-  },
-  {
-    date: '2027-01-21', time: '18:30', end: '20:30', type: 'formacion',
-    title: { es: 'Entrenamiento semanal · formato académico', en: 'Weekly training · academic format' },
-    place: { es: 'Aula por confirmar', en: 'Room TBC' },
+    date: '2027-01-27', type: 'formacion',
+    title: { es: 'Sesión de formación', en: 'Training session' },
+    place: { es: 'Lugar por confirmar', en: 'Venue TBC' },
     note: { es: '', en: '' },
   },
   {
-    date: '2027-01-30', time: '10:00', end: '19:00', type: 'competicion',
-    title: { es: 'Torneo interno de invierno', en: 'Winter internal tournament' },
-    place: { es: 'Sede por confirmar', en: 'Venue TBC' },
-    note: { es: 'Cuatro rondas y final. Inscripción por equipos.', en: 'Four rounds and a final. Team registration.' },
-  },
-  {
-    date: '2027-02-11', time: '18:30', end: '20:00', type: 'formacion',
-    title: { es: 'Oratoria: voz, pausa y cuerpo', en: 'Public speaking: voice, pause and body' },
-    place: { es: 'Aula por confirmar', en: 'Room TBC' },
+    date: '2027-02-03', type: 'formacion',
+    title: { es: 'Práctica de debate', en: 'Debate practice' },
+    place: { es: 'Lugar por confirmar', en: 'Venue TBC' },
     note: { es: '', en: '' },
-  },
-  {
-    date: '2027-02-20', dateEnd: '2027-02-21', time: '09:30', end: '20:00', type: 'competicion',
-    title: { es: 'Open de Asturias (ejemplo)', en: 'Asturias Open (sample)' },
-    place: { es: 'Sede por confirmar · Oviedo', en: 'Venue TBC · Oviedo' },
-    note: { es: 'Equipos de toda España. Se buscan jueces y voluntarios.', en: 'Teams from all over Spain. Judges and volunteers wanted.' },
   },
 ];
 
@@ -104,7 +63,7 @@ export const events = [
 export const gallery = [
   { src: '', ratio: 'v', caption: { es: 'Ronda final', en: 'Final round' }, meta: { es: 'Torneo interno', en: 'Internal tournament' } },
   { src: '', ratio: 'h', caption: { es: 'Preparando la moción', en: 'Prepping the motion' }, meta: { es: 'Entrenamiento', en: 'Training' } },
-  { src: '', ratio: 'q', caption: { es: 'Deliberación del jurado', en: 'The judges deliberate' }, meta: { es: 'Competición', en: 'Competition' } },
+  { src: '', ratio: 'q', caption: { es: 'Debatiendo', en: 'Debating' }, meta: { es: 'Competición', en: 'Competition' } },
   { src: '', ratio: 'v', caption: { es: 'Primer discurso', en: 'First speech' }, meta: { es: 'Taller de iniciación', en: 'Intro workshop' } },
   { src: '', ratio: 'h', caption: { es: 'Debate abierto', en: 'Open debate' }, meta: { es: 'Comunidad', en: 'Community' } },
   { src: '', ratio: 'q', caption: { es: 'Foto de familia', en: 'Family photo' }, meta: { es: 'Asamblea', en: 'Assembly' } },
@@ -167,16 +126,11 @@ export const documents = [
   },
 ];
 
-/* ---------- Colaboradores (EJEMPLO) ----------
+/* ---------- Colaboradores ----------
+   Vacío = se muestra «Próximamente». Para añadir uno:
+   { name: 'Nombre', logo: 'logos/archivo.svg', url: 'https://…', kind: { es: 'Patrocinio', en: 'Sponsor' } }
    logo: ruta en /public/logos (svg o png). Sin logo se muestra el nombre. */
-export const collaborators = [
-  { name: 'Colaborador 01', logo: '', url: '', kind: { es: 'Patrocinio', en: 'Sponsor' } },
-  { name: 'Colaborador 02', logo: '', url: '', kind: { es: 'Espacios', en: 'Venues' } },
-  { name: 'Colaborador 03', logo: '', url: '', kind: { es: 'Formación', en: 'Training' } },
-  { name: 'Colaborador 04', logo: '', url: '', kind: { es: 'Difusión', en: 'Media' } },
-  { name: 'Colaborador 05', logo: '', url: '', kind: { es: 'Patrocinio', en: 'Sponsor' } },
-  { name: 'Colaborador 06', logo: '', url: '', kind: { es: 'Institucional', en: 'Institutional' } },
-];
+export const collaborators = [];
 
 /* ---------- Franja de logos del final del inicio ----------
    Instituciones y redes con las que se relaciona la asociación.

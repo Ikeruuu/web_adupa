@@ -330,7 +330,7 @@ function makeLectern(M) {
 const BASE = { a: 1, la: 1, b: 0, lb: 0, arcs: 0, waves: 0, room: 0, time: 0, hand: 0, free: 0, tagA: 0, sides: 0, papers: 0, dim: 1 };
 const SHOTS = [
   { // inicio: la oradora
-    l: { cam: [1.6, 1.58, -5.15], tgt: [-1.25, 0.96, 0], ox: 0.23, oy: 0.02 },
+    l: { cam: [1.6, 1.58, -5.15], tgt: [-1.25, 0.96, 0], ox: 0.31, oy: 0.02 },
     p: { cam: [2.5, 1.9, -6.9], tgt: [-1.2, 0.95, 0], ox: 0.08, oy: 0.4 },
     s: { waves: 1, tagA: 1 },
   },
@@ -409,22 +409,6 @@ const SHOTS = [
     l: { cam: [-7.6, 1.55, -3.4], tgt: [0.4, 1.05, 1.4], ox: 0, oy: -0.04 },
     s: { b: 1, lb: 1, arcs: 0.6, time: 1, room: 1, dim: 0.5 }, pdim: 0.2,
   },
-  { // publicaciones · los folios salen volando del atril
-    el: '#publicaciones', from: 1, to: 0,
-    l: { cam: [1.2, 1.3, -7.2], tgt: [0, 2.3, 0], ox: 0.2, oy: 0.06 },
-    p: { cam: [2, 1.6, -13], tgt: [0, 2.4, 0], ox: 0, oy: 0.18 },
-    s: { b: 1, lb: 1, arcs: 1, room: 1, time: 1, papers: 0.75 },
-  },
-  {
-    el: '#posts-board', from: 1, to: 0.3,
-    l: { cam: [3.2, 2.4, -8], tgt: [0, 2.6, 0], ox: 0, oy: 0 },
-    s: { b: 1, lb: 1, arcs: 1, room: 1, time: 1, papers: 1, dim: 0.3 },
-  },
-  {
-    el: '.socials', from: 1, to: 0.2,
-    l: { cam: [-2.6, 5, -8.6], tgt: [0, 2.2, 0], ox: 0, oy: 0 },
-    s: { b: 1, lb: 1, arcs: 0.5, room: 1, time: 1, papers: 1, dim: 0.28 },
-  },
   { // únete · el atril libre
     el: '#unete', from: 1.3, to: 0.45,
     l: { cam: [4.5, 2.15, -2.9], tgt: [0.75, 1.02, 0.25], ox: 0.2, oy: 0.02 },
@@ -439,14 +423,14 @@ const SHOTS = [
   },
   { // documentos · sobre el folio del atril
     el: '#documentos', from: 1, to: 0,
-    l: { cam: [1.75, 4.6, -1.5], tgt: [0.95, 1.1, 0.05], ox: 0.27, oy: 0.14 },
-    p: { cam: [3.4, 5.4, -3.6], tgt: [0.95, 1.1, 0.05], ox: 0, oy: 0.2 },
-    s: { b: 0, lb: 1, room: 1, time: 1 },
+    l: { cam: [3.4, 7.2, -5.6], tgt: [0.9, 1.0, 0.1], ox: 0.27, oy: 0.14 },
+    p: { cam: [5.2, 10.5, -8.6], tgt: [0.9, 1.0, 0.1], ox: 0, oy: 0.26 },
+    s: { b: 0, lb: 1, room: 0, time: 1, dim: 0.32 }, pdim: 0.22,
   },
   {
     el: '#docs-grid', from: 1, to: 0.3,
-    l: { cam: [1.9, 6.4, -1.9], tgt: [0.95, 1.1, 0.05], ox: 0, oy: 0 },
-    s: { b: 0, lb: 1, room: 1, time: 1, dim: 0.16 },
+    l: { cam: [2.6, 9.4, -4.2], tgt: [0.9, 1.0, 0.1], ox: 0, oy: 0 },
+    s: { b: 0, lb: 1, room: 0, time: 1, dim: 0.16 },
   },
   { // colaboradores · la sala entera
     el: '#colaboradores', from: 1, to: 0,

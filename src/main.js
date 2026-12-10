@@ -1,8 +1,6 @@
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource/dm-mono/400.css';
-import '@fontsource/dm-mono/500.css';
 import './styles.css';
 
 import { applyLang, detectLang, lang } from './i18n.js';

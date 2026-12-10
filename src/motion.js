@@ -81,7 +81,7 @@ function initChrome() {
       nav.classList.toggle('is-hidden', self.direction === 1 && y > 400);
       nav.classList.toggle('is-stuck', y > 120);
       if (self.direction === 1 && Math.abs(self.getVelocity()) > 600) { setMenu(false); setJoin(false); }
-      const secs = Math.round(self.progress * 420);
+      const secs = Math.round(self.progress * 1020); // 17 minutos: un turno completo de debate académico
       if (secs !== last) { last = secs; time.textContent = `${pad(Math.floor(secs / 60))}:${pad(secs % 60)}`; }
       bar.style.transform = `scaleX(${self.progress.toFixed(4)})`;
     },
