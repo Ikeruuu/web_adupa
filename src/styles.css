@@ -128,7 +128,8 @@ main { position: relative; }
   font-size: clamp(3.1rem, 9.4vw, 10rem); line-height: .88; letter-spacing: -.035em;
   margin-top: clamp(1.2rem, 2.4vw, 2.2rem);
 }
-[data-reveal="chars"] > div, [data-reveal="lines"] > div { padding: .14em .16em .32em; margin: -.14em -.16em -.32em; }
+/* la «j» y la «f» cursivas de la Bodoni sobresalen ~.22em por la izquierda */
+[data-reveal="chars"] > div, [data-reveal="lines"] > div { padding: .14em .36em .34em; margin: -.14em -.36em -.34em; }
 .sec-title em, .act__title em, .join__title em, .hero__title em { font-weight: 400; letter-spacing: -.045em; }
 .sec-sub { font-size: 1.08em; line-height: 1.45; max-width: 24rem; padding-bottom: .7em; }
 
@@ -292,7 +293,8 @@ html:not(.js) .intro { display: none; }
 .hero__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
 .hero__kicker { font-family: var(--f-mono); font-stretch: 122%; font-weight: 600; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; }
 .hero__season { text-align: right; line-height: 1.7; opacity: .75; }
-.hero__body { align-self: end; display: grid; gap: clamp(1.6rem, 4vh, 3rem); }
+/* centrado (algo por encima del centro): sin el texto de entrada, al final quedaba un hueco grande bajo el lema */
+.hero__body { align-self: center; margin-bottom: 6vh; display: grid; gap: clamp(1.6rem, 4vh, 3rem); }
 .hero__side { max-width: 27rem; display: grid; gap: 1.6rem; order: -1; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .7rem; }
 .hero__title {
