@@ -57,7 +57,6 @@ export const gallery = [
   { src: 'galeria/debatiendo-oviedo.jpg', ratio: 'h', caption: { es: 'Debatiendo', en: 'Debating' }, meta: { es: 'Universidad de Oviedo', en: 'University of Oviedo' } },
   { src: 'galeria/junta-paraninfo.jpg', ratio: 'v', caption: { es: 'La junta', en: 'The board' }, meta: { es: 'Paraninfo · Universidad de Zaragoza', en: 'Paraninfo · University of Zaragoza' } },
   { src: 'galeria/viaje-torneo.jpg', ratio: 'h', caption: { es: 'Viaje a torneo', en: 'Off to a tournament' }, meta: { es: 'Rumbo a Zaragoza', en: 'On the way to Zaragoza' } },
-  { src: 'galeria/llegada-zaragoza.jpg', ratio: 'v', caption: { es: 'Llegada al torneo', en: 'Arriving at the tournament' }, meta: { es: 'Liga G-9 · Zaragoza', en: 'G-9 League · Zaragoza' } },
 ];
 
 /* ---------- Publicaciones (EJEMPLO) ----------
