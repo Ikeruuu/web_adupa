@@ -294,7 +294,6 @@ html:not(.js) .intro { display: none; }
 .hero__season { text-align: right; line-height: 1.7; opacity: .75; }
 .hero__body { align-self: end; display: grid; gap: clamp(1.6rem, 4vh, 3rem); }
 .hero__side { max-width: 27rem; display: grid; gap: 1.6rem; order: -1; }
-.hero__lead { font-size: 1.1em; line-height: 1.45; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .7rem; }
 .hero__title {
   font-family: var(--f-display); font-weight: 400;
@@ -366,8 +365,8 @@ html:not(.js) .intro { display: none; }
   background: linear-gradient(90deg, color-mix(in srgb, var(--stage) 94%, transparent) 0%, color-mix(in srgb, var(--stage) 78%, transparent) 42%, transparent 100%);
 }
 .act__box::before {
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  width: 100vw;
+  background: radial-gradient(ellipse 40vw 44vh at calc(var(--pad) + 17rem) 50%, color-mix(in srgb, var(--stage) 86%, transparent) 0%, color-mix(in srgb, var(--stage) 55%, transparent) 50%, transparent 100%);
 }
 .join::before {
   inset: 0; width: auto;

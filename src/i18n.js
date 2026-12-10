@@ -29,7 +29,6 @@ export const dict = {
 
     'hero.kicker': 'Asociación de Debate Universitario<br>del Principado de Asturias',
     'hero.title': '<span class="line">Debatiendo</span><span class="line"><em>se enriquece</em></span><span class="line">el espíritu.</span>',
-    'hero.lead': 'Entrenamos lo que no viene en ningún temario: pensar rápido, hablar claro y escuchar a quien opina justo lo contrario.',
     'hero.cta1': 'Únete al grupo',
     'hero.cta2': 'Ver calendario',
     'hero.season': 'Curso 2026 — 27',
@@ -155,7 +154,6 @@ export const dict = {
 
     'hero.kicker': 'University Debating Association<br>of the Principality of Asturias',
     'hero.title': '<span class="line">Debating</span><span class="line"><em>enriches</em></span><span class="line">the spirit.</span>',
-    'hero.lead': 'We train what no syllabus covers: thinking fast, speaking clearly and listening to whoever thinks the exact opposite.',
     'hero.cta1': 'Join the group',
     'hero.cta2': 'See the calendar',
     'hero.season': '2026 — 27 season',

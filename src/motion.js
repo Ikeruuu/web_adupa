@@ -287,10 +287,8 @@ function playIntro(stage) {
   lenis?.stop();
 
   const kicker = SplitText.create('.hero__kicker', { type: 'lines', mask: 'lines' });
-  const lead = SplitText.create('.hero__lead', { type: 'lines', mask: 'lines' });
   gsap.set('.hero__title .line__in', { yPercent: 108 });
   gsap.set(kicker.lines, { yPercent: 110 });
-  gsap.set(lead.lines, { yPercent: 110 });
   gsap.set('.hero__cta > *, .hero__season, .hero__scroll', { autoAlpha: 0, y: 18 });
   gsap.set('.nav', { yPercent: -120 });
   gsap.set('.hud', { autoAlpha: 0 });
@@ -309,11 +307,10 @@ function playIntro(stage) {
     .add(() => lenis?.start(), 2.9)
     .to('.hero__title .line__in', { yPercent: 0, duration: 1.5, stagger: 0.13 }, 2.35)
     .to(kicker.lines, { yPercent: 0, duration: 1.1, stagger: 0.08 }, 2.55)
-    .to(lead.lines, { yPercent: 0, duration: 1.1, stagger: 0.06 }, 2.7)
     .to('.hero__cta > *, .hero__season, .hero__scroll', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 2.95)
     .to('.nav', { yPercent: 0, duration: 1.2, clearProps: 'transform' }, 2.6)
     .to('.hud', { autoAlpha: 1, duration: 1 }, 3.1)
-    .add(() => { intro.remove(); kicker.revert(); lead.revert(); }, 4.4);
+    .add(() => { intro.remove(); kicker.revert(); }, 4.4);
 }
 
 /* ---------- cambio de idioma con telón ---------- */
